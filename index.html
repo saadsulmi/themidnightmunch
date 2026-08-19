@@ -53,6 +53,7 @@
   }
   .nav{
     display:flex; align-items:center; justify-content:space-between;
+    gap:14px;
     padding:18px 32px;
     max-width:1180px; margin:0 auto;
   }
@@ -242,6 +243,80 @@
   .foot-links{display:flex; gap:24px; font-size:13px; color:var(--muted);}
   .foot-links a:hover{color:var(--ink);}
   .foot-fine{margin-top:24px; font-size:12px; color:var(--muted);}
+
+  /* ---------- MOBILE NAV ---------- */
+  .menu-toggle-input{display:none;}
+  .menu-toggle{
+    display:none; flex-direction:column; gap:5px; width:34px; height:34px;
+    align-items:center; justify-content:center; cursor:pointer; flex:none;
+  }
+  .menu-toggle span{width:20px; height:1.5px; background:var(--ink); transition:transform .25s ease, opacity .25s ease;}
+  .mobile-nav{
+    display:none; flex-direction:column; max-height:0; overflow:hidden;
+    transition:max-height .3s ease; border-top:1px solid var(--line); background:var(--white);
+  }
+  .mobile-nav a{
+    padding:16px 32px; font-size:15px; color:var(--ink-soft); border-bottom:1px solid var(--line);
+  }
+  .menu-toggle-input:checked ~ .mobile-nav{max-height:280px;}
+  .menu-toggle-input:checked ~ .nav .menu-toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .menu-toggle-input:checked ~ .nav .menu-toggle span:nth-child(2){opacity:0;}
+  .menu-toggle-input:checked ~ .nav .menu-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  /* ==================================================================
+     RESPONSIVE BREAKPOINTS
+     ================================================================== */
+
+  /* Tablet & below */
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .menu-toggle{display:flex;}
+    .mobile-nav{display:flex;}
+    .status-text{display:none;}
+    .status-pill{padding:8px; border-radius:50%;}
+    .hero{grid-template-columns:1fr; padding:56px 0 40px; gap:56px;}
+    .ticket{transform:none; max-width:420px; margin:0 auto;}
+    .case-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
+    section{padding:72px 0;}
+  }
+
+  /* Phones */
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    .nav{padding:14px 20px;}
+    .brand{font-size:17px;}
+    .hero h1{font-size:clamp(32px,9vw,44px);}
+    .hero p.lede{font-size:15.5px;}
+    .hero-meta{gap:20px; flex-wrap:wrap;}
+    .hero-meta div h3{font-size:17px;}
+    .btn{padding:13px 22px; font-size:13.5px;}
+    .ticket{padding:24px 20px 22px;}
+    .ticket::before, .ticket::after{display:none;}
+    .stamp{width:52px; height:52px; font-size:8px; bottom:16px; right:16px;}
+    section{padding:56px 0;}
+    .section-head{margin-bottom:36px;}
+    .section-head h2{font-size:clamp(26px,7vw,34px);}
+    .section-head p{font-size:14.5px;}
+    .case-card{padding:26px 22px;}
+    .case-divider{margin:40px 0;}
+    .menu-grid{grid-template-columns:1fr; gap:20px;}
+    .menu-tabs{flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; -ms-overflow-style:none; scrollbar-width:none;}
+    .menu-tabs::-webkit-scrollbar{display:none;}
+    .menu-tab{white-space:nowrap;}
+    .how{margin:0 14px; padding:44px 22px; border-radius:20px;}
+    .steps{gap:26px;}
+    .cta{padding:80px 0 64px;}
+    .hours-strip{gap:28px 36px;}
+    .foot-inner{flex-direction:column; align-items:flex-start; gap:18px;}
+    .foot-links{flex-wrap:wrap; gap:16px 20px;}
+  }
+
+  /* Small phones */
+  @media (max-width:380px){
+    .hero-ctas .btn, .cta .hero-ctas .btn{flex:1 1 auto; justify-content:center; text-align:center;}
+    .hours-strip{gap:22px 28px; justify-content:flex-start;}
+  }
 </style>
 </head>
 <body>
@@ -258,8 +333,18 @@
       <a href="#how">How it Works</a>
       <a href="#order">Order</a>
     </nav>
-    <div class="status-pill"><span class="dot"></span> Kitchen open · 9PM – 2AM</div>
+    <div class="status-pill"><span class="dot"></span> <span class="status-text">Kitchen open · 9PM – 2AM</span></div>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+    <label for="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
   </div>
+  <nav class="mobile-nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#how">How it Works</a>
+    <a href="#order">Order</a>
+  </nav>
 </header>
 
 <!-- HERO -->
@@ -472,7 +557,7 @@
     </div>
     <div class="hours-strip">
       <div><p class="k">Hours</p><p class="v">9 PM – 2 AM</p></div>
-      <div><p class="k">Location</p><p class="v">Kollam, delivery-only</p></div>
+      <div><p class="k">Location</p><p class="v">Chennai, delivery-only</p></div>
       <div><p class="k">Founded</p><p class="v">By Jasna & Saad</p></div>
     </div>
   </div>
@@ -493,5 +578,13 @@
   <div class="wrap foot-fine">© 2026 The Midnight Munch — a home kitchen by Jasna & Saad. Made with love, one late night at a time.</div>
 </footer>
 
+<script>
+  document.querySelectorAll('.mobile-nav a').forEach(function(link){
+    link.addEventListener('click', function(){
+      var toggle = document.getElementById('menu-toggle');
+      if (toggle) toggle.checked = false;
+    });
+  });
+</script>
 </body>
 </html>
