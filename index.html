@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Midnight Munch — Late-night kitchen by Jasna & Saad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --ink:#14141F;
+    --ink-soft:#3A3A46;
+    --muted:#79798A;
+    --amber:#E8A33D;
+    --amber-deep:#C97F1E;
+    --coral:#E8604C;
+    --line:#EAE8E2;
+    --paper:#FCFBF8;
+    --shadow: 0 20px 50px -25px rgba(20,20,31,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-size:19px; font-weight:600;}
+  .brand .moon{width:20px;height:20px;flex:none;}
+  .navlinks{display:flex; gap:36px; font-size:14px; color:var(--ink-soft);}
+  .navlinks a{position:relative; padding:4px 0;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--coral);transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .status-pill{
+    display:flex; align-items:center; gap:8px;
+    font-size:12.5px; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:100px; padding:7px 14px 7px 11px;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#4ABE7E; box-shadow:0 0 0 0 rgba(74,190,126,.5); animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(74,190,126,.45);}
+    70%{box-shadow:0 0 0 7px rgba(74,190,126,0);}
+    100%{box-shadow:0 0 0 0 rgba(74,190,126,0);}
+  }
+  @media (max-width:860px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 60px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--coral);
+    font-weight:600; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--coral);}
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.03;
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--amber-deep);
+  }
+  .hero p.lede{
+    margin-top:24px; font-size:17px; line-height:1.65; color:var(--ink-soft); max-width:480px;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:100px; font-size:14.5px; font-weight:600;
+    font-family:'Space Grotesk',sans-serif; cursor:pointer; border:1px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 24px -12px rgba(20,20,31,.45);}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px);}
+
+  .hero-meta{display:flex; gap:28px; margin-top:44px; padding-top:26px; border-top:1px solid var(--line); max-width:480px;}
+  .hero-meta div p{margin:0; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
+  .hero-meta div h3{font-size:20px; margin-top:6px; font-weight:600; font-family:'Fraunces',serif;}
+
+  /* ticket / signature element */
+  .ticket{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:30px 28px 26px;
+    position:relative;
+    box-shadow:var(--shadow);
+    transform:rotate(2deg);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:26px; height:26px; background:var(--white);
+    border:1px solid var(--line); border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px;}
+  .ticket::after{right:-13px;}
+  .ticket-head{display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1.5px dashed var(--line); padding-bottom:16px;}
+  .ticket-head .tag{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+  .ticket-head h4{font-family:'Fraunces',serif; font-size:19px; margin-top:6px; font-weight:600;}
+  .rx-moon{width:34px;height:34px; flex:none;}
+  .ticket-body{padding-top:18px; display:flex; flex-direction:column; gap:12px;}
+  .ticket-row{display:flex; justify-content:space-between; font-size:13.5px; color:var(--ink-soft);}
+  .ticket-row b{color:var(--ink); font-weight:600;}
+  .ticket-foot{margin-top:18px; padding-top:16px; border-top:1.5px dashed var(--line); font-size:12px; color:var(--muted); font-style:italic; font-family:'Fraunces',serif;}
+  .stamp{
+    position:absolute; bottom:22px; right:24px; width:64px; height:64px;
+    border:2px solid var(--coral); border-radius:50%; color:var(--coral);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700;
+    transform:rotate(-14deg); opacity:.85;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,44px); line-height:1.1;}
+  .section-head p{margin-top:16px; font-size:16px; color:var(--muted); line-height:1.6;}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .case-card{
+    background:var(--white); border:1px solid var(--line); border-radius:20px; padding:36px 32px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .case-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .case-card .role{
+    display:inline-block; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    padding:6px 12px; border-radius:100px; margin-bottom:20px; font-weight:600;
+  }
+  .role-md{background:#FBEFDD; color:var(--amber-deep);}
+  .role-dev{background:#FCE7E3; color:var(--coral);}
+  .case-card h3{font-size:26px; margin-bottom:6px;}
+  .case-card .file-no{font-size:12px; color:var(--muted); font-family:'Space Grotesk',monospace; margin-bottom:18px; display:block;}
+  .case-card p{font-size:15px; line-height:1.7; color:var(--ink-soft); margin:0;}
+  .case-divider{margin:60px 0; display:flex; align-items:center; gap:16px; color:var(--muted); font-size:13px;}
+  .case-divider .line{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{display:flex; gap:10px; margin-bottom:40px; flex-wrap:wrap;}
+  .menu-tab{
+    padding:9px 18px; border-radius:100px; border:1px solid var(--line); font-size:13px; color:var(--ink-soft);
+  }
+  .menu-tab.active{background:var(--ink); color:var(--white); border-color:var(--ink);}
+  .menu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:920px){ .menu-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .menu-grid{grid-template-columns:1fr;} .hero{grid-template-columns:1fr;} .case-grid{grid-template-columns:1fr;} }
+
+  .dish{
+    border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--white);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .dish:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .dish-photo{
+    aspect-ratio:4/3; position:relative; display:flex; align-items:center; justify-content:center;
+    color:rgba(20,20,31,.28);
+  }
+  .dish-photo svg{width:44px;height:44px;}
+  .dish-photo .veg{
+    position:absolute; top:12px; left:12px; width:16px; height:16px; border:1.5px solid; border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .veg.v{border-color:#3C9A5F;} .veg.v::after{content:"";width:7px;height:7px;border-radius:50%;background:#3C9A5F;}
+  .veg.nv{border-color:#B5432E;} .veg.nv::after{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #B5432E;}
+  .dish-photo .imgtag{position:absolute; bottom:12px; right:14px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(20,20,31,.32); font-weight:600;}
+  .dish-info{padding:20px 20px 22px; border-top:1px solid var(--line);}
+  .dish-info .row1{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .dish-info h4{font-family:'Fraunces',serif; font-size:18px; font-weight:600;}
+  .dish-info .price{font-size:15px; font-weight:600; color:var(--coral); white-space:nowrap;}
+  .dish-info p{font-size:13.5px; color:var(--muted); margin:8px 0 0; line-height:1.5;}
+  .dish-info .rx-line{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:11px; color:var(--muted); font-style:italic; font-family:'Fraunces',serif;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--ink); color:var(--white); border-radius:28px; margin:0 32px; padding:72px 48px;}
+  .how-inner{max-width:1116px; margin:0 auto;}
+  .how .section-head p{color:rgba(255,255,255,.62);}
+  .how .section-head .eyebrow{color:var(--amber);}
+  .how .section-head .eyebrow::before{background:var(--amber);}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:20px;}
+  @media (max-width:800px){ .steps{grid-template-columns:1fr;} .how{margin:0 16px; padding:56px 26px;} }
+  .step{border-top:1px solid rgba(255,255,255,.16); padding-top:22px;}
+  .step .num{font-family:'Fraunces',serif; font-size:14px; color:var(--amber); font-weight:600;}
+  .step h3{font-size:21px; margin-top:14px; font-weight:500;}
+  .step p{margin-top:10px; font-size:14.5px; line-height:1.65; color:rgba(255,255,255,.6);}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    text-align:center; padding:110px 0 90px;
+  }
+  .cta h2{font-size:clamp(32px,4.6vw,54px); max-width:720px; margin:0 auto; line-height:1.12;}
+  .cta h2 em{font-style:italic; color:var(--amber-deep);}
+  .cta p{margin:20px auto 0; color:var(--muted); max-width:440px; font-size:16px;}
+  .cta .hero-ctas{justify-content:center; margin-top:36px;}
+  .hours-strip{
+    display:flex; justify-content:center; gap:44px; margin-top:56px; flex-wrap:wrap;
+  }
+  .hours-strip div{text-align:center;}
+  .hours-strip p.k{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:0;}
+  .hours-strip p.v{font-family:'Fraunces',serif; font-size:19px; margin-top:8px; font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0;}
+  .foot-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .foot-inner .brand{font-size:16px;}
+  .foot-links{display:flex; gap:24px; font-size:13px; color:var(--muted);}
+  .foot-links a:hover{color:var(--ink);}
+  .foot-fine{margin-top:24px; font-size:12px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="moon" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="#14141F"/></svg>
+      The Midnight Munch
+    </div>
+    <nav class="navlinks">
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#how">How it Works</a>
+      <a href="#order">Order</a>
+    </nav>
+    <div class="status-pill"><span class="dot"></span> Kitchen open · 9PM – 2AM</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">A cloud kitchen for the hours after everyone else stops cooking</div>
+    <h1>Cravings, <em>prescribed</em>.<br>Cooked fresh, delivered<br>past midnight.</h1>
+    <p class="lede">The Midnight Munch is a two-person cloud kitchen run by Jasna, a doctor, and Saad, a software engineer — married, mildly sleep-deprived, and completely serious about late-night food done right.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">See the menu →</a>
+      <a href="#story" class="btn btn-ghost">Meet Jasna & Saad</a>
+    </div>
+    <div class="hero-meta">
+      <div><p>Founded by</p><h3>Jasna & Saad</h3></div>
+      <div><p>Serving</p><h3>9 PM – 2 AM</h3></div>
+      <div><p>Kitchen</p><h3>Cloud-only</h3></div>
+    </div>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-head">
+      <div>
+        <div class="tag">Order Rx</div>
+        <h4>Craving, diagnosed</h4>
+      </div>
+      <svg class="rx-moon" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="#E8A33D"/></svg>
+    </div>
+    <div class="ticket-body">
+      <div class="ticket-row"><span>Patient</span><b>Anyone, hungry, 11:47 PM</b></div>
+      <div class="ticket-row"><span>Symptom</span><b>Sudden craving onset</b></div>
+      <div class="ticket-row"><span>Prescribed</span><b>1× Comfort, served hot</b></div>
+      <div class="ticket-row"><span>Refills</span><b>Unlimited, judgment-free</b></div>
+    </div>
+    <div class="ticket-foot">Signed, sealed, sent from our kitchen to your door.</div>
+    <div class="stamp">Kitchen<br>Approved</div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Case file</div>
+      <h2>Two very different day jobs. One shared obsession with feeding people well.</h2>
+      <p>Jasna spends her days reading symptoms and writing prescriptions. Saad spends his shipping code and squashing bugs. After the wedding, they turned their first shared kitchen into something that ran on both instincts — care, and craft.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <span class="role role-md">The Doctor</span>
+        <span class="file-no">FILE NO. 001 — JASNA</span>
+        <h3>Jasna</h3>
+        <p>By day, she's diagnosing patients and prescribing cures. By night, she treats a different kind of ailment — the 11PM craving — with recipes she's fine-tuned like a treatment plan: balanced, comforting, and never a compromise on what goes in the pot.</p>
+      </div>
+      <div class="case-card">
+        <span class="role role-dev">The Engineer</span>
+        <span class="file-no">FILE NO. 002 — SAAD</span>
+        <h3>Saad</h3>
+        <p>He builds software for a living and believes a good kitchen runs like a good system — clean process, no shortcuts, consistent output. He handles the ordering, the packaging, the logistics, so nothing between our stove and your door ever breaks.</p>
+      </div>
+    </div>
+
+    <div class="case-divider"><span class="line"></span> Married, then co-founders <span class="line"></span></div>
+
+    <p style="max-width:720px; margin:0 auto; text-align:center; font-family:'Fraunces',serif; font-size:20px; line-height:1.6; color:var(--ink-soft); font-style:italic;">
+      "We got married and figured we'd cook for ourselves more often. Somewhere between her night shifts and his late deploys, we realised we were already cooking for a lot more people than just us. The Midnight Munch is that — our own little space, built with love, for everyone who's still awake and hungry."
+    </p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The menu</div>
+      <h2>Tonight's prescriptions</h2>
+      <p>A rotating line-up of late-night favourites, cooked to order. Photos are being plated as we speak — dish names, tags and prices are live.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <span class="menu-tab active">All</span>
+      <span class="menu-tab">Midnight Classics</span>
+      <span class="menu-tab">Comfort Bowls</span>
+      <span class="menu-tab">Shareable Sides</span>
+      <span class="menu-tab">Sweet Endings</span>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#FBEFDD,#F3DCB4);">
+          <span class="veg v"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>Dr. Jasna's Comfort Khichdi</h4><span class="price">₹189</span></div>
+          <p>One-pot rice and lentils, slow-simmered with ghee and warm spice — the dish Jasna makes when anyone in the house feels under the weather.</p>
+          <div class="rx-line">Dosage: 1 bowl, best taken warm</div>
+        </div>
+      </div>
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#FCE7E3,#F4C7BC);">
+          <span class="veg nv"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>The 2AM Butter Chicken Bowl</h4><span class="price">₹249</span></div>
+          <p>Smoky tandoori chicken folded into a rich tomato-butter gravy, served over rice for the nights that need something serious.</p>
+          <div class="rx-line">Dosage: 1 bowl, refill anytime</div>
+        </div>
+      </div>
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#E9ECE6,#CFD8C6);">
+          <span class="veg v"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>Saad's Debug Burger</h4><span class="price">₹229</span></div>
+          <p>Double patty, molten cheese, house sauce — engineered over a few dozen "test runs" until nothing was left to fix.</p>
+          <div class="rx-line">Dosage: 1 burger, side effects: satisfaction</div>
+        </div>
+      </div>
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#F3E6D0,#E3C69A);">
+          <span class="veg v"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>Midnight Maggi Deluxe</h4><span class="price">₹129</span></div>
+          <p>The campus-hostel classic, grown up — loaded with egg, cheese and a chilli-garlic oil finish.</p>
+          <div class="rx-line">Dosage: 1 bowl, as needed</div>
+        </div>
+      </div>
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#FBEFDD,#EFCB94);">
+          <span class="veg v"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>Loaded Masala Fries</h4><span class="price">₹159</span></div>
+          <p>Crisp fries under a blanket of masala, cheese and mint-coriander drizzle — built to be shared, rarely is.</p>
+          <div class="rx-line">Dosage: 1 plate, for 1–2</div>
+        </div>
+      </div>
+
+      <div class="dish">
+        <div class="dish-photo" style="background:linear-gradient(135deg,#EFE1E8,#DCC0D0);">
+          <span class="veg v"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <span class="imgtag">Photo coming soon</span>
+        </div>
+        <div class="dish-info">
+          <div class="row1"><h4>Molten Chocolate Lava Cake</h4><span class="price">₹149</span></div>
+          <p>Warm, dark and slightly underdone on purpose — because that's the whole point of a good ending.</p>
+          <div class="rx-line">Dosage: 1 cake, split if you must</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how">
+    <div class="how-inner">
+      <div class="section-head">
+        <div class="eyebrow">The process</div>
+        <h2>From our kitchen to your couch</h2>
+        <p>No shortcuts, no reheats — every order is cooked fresh once it comes in.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01 — Order</div>
+          <h3>Tell us what's calling</h3>
+          <p>Pick from tonight's menu. Jasna and Saad review every order themselves — this is still a two-person kitchen.</p>
+        </div>
+        <div class="step">
+          <div class="num">02 — Cook</div>
+          <h3>Fresh, start to finish</h3>
+          <p>Nothing is pre-made and reheated. Your dish goes into the pan only after your order lands.</p>
+        </div>
+        <div class="step">
+          <div class="num">03 — Deliver</div>
+          <h3>Hot, on time, no drama</h3>
+          <p>Packed to travel well and out the door fast, so it reaches you as close to stove-fresh as possible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="order">
+  <div class="wrap">
+    <h2>Still awake? So are <em>we</em>.</h2>
+    <p>Order tonight and see what a doctor and an engineer can do with a stove, between 9PM and 2AM.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">Order on WhatsApp →</a>
+      <a href="#menu" class="btn btn-ghost">View full menu</a>
+    </div>
+    <div class="hours-strip">
+      <div><p class="k">Hours</p><p class="v">9 PM – 2 AM</p></div>
+      <div><p class="k">Location</p><p class="v">Chennai, delivery-only</p></div>
+      <div><p class="k">Founded</p><p class="v">By Jasna & Saad</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand">
+      <svg class="moon" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="#14141F"/></svg>
+      The Midnight Munch
+    </div>
+    <div class="foot-links">
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+    </div>
+  </div>
+  <div class="wrap foot-fine">© 2026 The Midnight Munch — a home kitchen by Jasna & Saad. Made with love, one late night at a time.</div>
+</footer>
+
+</body>
+</html>
